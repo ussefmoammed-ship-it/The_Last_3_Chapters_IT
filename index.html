@@ -1,0 +1,1786 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review of the last 3 chapters</title>
+<link rel="icon" type="image/x-icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbKe7L3KlvpnzcReVFrUeEcaEhwzqjbDrU5w&s">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --bg2: #0f1628;
+  --card: #131c35;
+  --card2: #1a2545;
+  --accent1: #00d4ff;
+  --accent2: #7c3aed;
+  --accent3: #10b981;
+  --accent4: #f59e0b;
+  --accent5: #ef4444;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --border: rgba(255,255,255,0.08);
+  --glow1: rgba(0,212,255,0.15);
+  --glow2: rgba(124,58,237,0.15);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Animated background */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(0,212,255,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(124,58,237,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(16,185,129,0.03) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== HEADER ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,14,26,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-title {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  -webkit-text-fill-color: transparent;
+}
+
+.progress-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-label { font-size: 0.85rem; color: var(--text2); }
+
+.progress-track {
+  width: 180px;
+  height: 6px;
+  background: var(--card2);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  border-radius: 10px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+/* ===== NAV TABS ===== */
+.nav-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 20px 24px 0;
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text2);
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-btn:hover {
+  border-color: var(--accent1);
+  color: var(--accent1);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--accent2), var(--accent1));
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+}
+
+.tab-badge {
+  background: rgba(255,255,255,0.2);
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main {
+  padding: 24px;
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section { display: none; }
+.section.active { display: block; animation: fadeIn 0.4s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== SECTION HEADER ===== */
+.section-header {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.section-desc {
+  color: var(--text2);
+  font-size: 0.95rem;
+}
+
+/* ===== CHAPTER CARDS ===== */
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.chapter-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.chapter-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: var(--card-color, var(--accent1));
+}
+
+.chapter-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.15);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+
+.chapter-card.ch4 { --card-color: var(--accent4); }
+.chapter-card.ch5 { --card-color: var(--accent1); }
+.chapter-card.ch6 { --card-color: var(--accent3); }
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.card-chapter {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.ch4 .card-chapter { color: var(--accent4); }
+.ch5 .card-chapter { color: var(--accent1); }
+.ch6 .card-chapter { color: var(--accent3); }
+
+.card-title {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.card-topics {
+  color: var(--text2);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* ===== CONTENT BLOCKS ===== */
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.content-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.block-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.block-header:hover { background: var(--card2); }
+
+.block-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.block-icon.blue { background: rgba(0,212,255,0.15); }
+.block-icon.purple { background: rgba(124,58,237,0.15); }
+.block-icon.green { background: rgba(16,185,129,0.15); }
+.block-icon.amber { background: rgba(245,158,11,0.15); }
+.block-icon.red { background: rgba(239,68,68,0.15); }
+
+.block-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.block-toggle {
+  color: var(--text2);
+  transition: transform 0.3s;
+  font-size: 1.2rem;
+}
+
+.block-toggle.open { transform: rotate(180deg); }
+
+.block-body {
+  padding: 0 20px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+}
+
+.block-body.open {
+  max-height: 2000px;
+  padding: 0 20px 20px;
+}
+
+/* ===== EXAM ITEMS ===== */
+.exam-item {
+  background: var(--card2);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border-right: 3px solid var(--item-color, var(--accent1));
+  position: relative;
+}
+
+.exam-item-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  color: var(--item-color, var(--accent1));
+}
+
+.exam-item-text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.exam-item.tip { --item-color: var(--accent4); }
+.exam-item.warning { --item-color: var(--accent5); }
+.exam-item.concept { --item-color: var(--accent1); }
+.exam-item.example { --item-color: var(--accent3); }
+.exam-item.formula { --item-color: var(--accent2); }
+
+/* ===== COMPARISON TABLE ===== */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+.compare-table th {
+  background: var(--card2);
+  padding: 10px 14px;
+  text-align: right;
+  font-weight: 700;
+  color: var(--accent1);
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: top;
+}
+
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* ===== TAGS ===== */
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+.tag {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tag.blue { background: rgba(0,212,255,0.15); color: var(--accent1); border: 1px solid rgba(0,212,255,0.3); }
+.tag.purple { background: rgba(124,58,237,0.15); color: #a78bfa; border: 1px solid rgba(124,58,237,0.3); }
+.tag.green { background: rgba(16,185,129,0.15); color: var(--accent3); border: 1px solid rgba(16,185,129,0.3); }
+.tag.amber { background: rgba(245,158,11,0.15); color: var(--accent4); border: 1px solid rgba(245,158,11,0.3); }
+.tag.red { background: rgba(239,68,68,0.15); color: var(--accent5); border: 1px solid rgba(239,68,68,0.3); }
+
+/* ===== QUIZ SECTION ===== */
+.quiz-container {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.quiz-score-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 24px;
+  margin-bottom: 24px;
+}
+
+.score-item { text-align: center; }
+.score-num {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.score-num.correct { color: var(--accent3); }
+.score-num.wrong { color: var(--accent5); }
+.score-num.total { color: var(--accent1); }
+.score-label { font-size: 0.8rem; color: var(--text2); margin-top: 4px; }
+
+.q-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 20px;
+}
+
+.q-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.q-chapter {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.q-chapter.ch4 { background: rgba(245,158,11,0.15); color: var(--accent4); }
+.q-chapter.ch5 { background: rgba(0,212,255,0.15); color: var(--accent1); }
+.q-chapter.ch6 { background: rgba(16,185,129,0.15); color: var(--accent3); }
+
+.q-num { font-size: 0.85rem; color: var(--text2); }
+
+.q-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.q-options { display: flex; flex-direction: column; gap: 10px; }
+
+.q-option {
+  padding: 14px 18px;
+  background: var(--card2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.q-option:hover:not(.disabled) {
+  border-color: var(--accent1);
+  background: rgba(0,212,255,0.05);
+}
+
+.q-option.correct {
+  border-color: var(--accent3);
+  background: rgba(16,185,129,0.12);
+  color: var(--accent3);
+}
+
+.q-option.wrong {
+  border-color: var(--accent5);
+  background: rgba(239,68,68,0.12);
+  color: var(--accent5);
+}
+
+.q-option.disabled { cursor: default; }
+
+.opt-letter {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.q-explanation {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: rgba(16,185,129,0.08);
+  border: 1px solid rgba(16,185,129,0.2);
+  border-radius: 12px;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text2);
+  display: none;
+}
+
+.q-explanation.show { display: block; animation: fadeIn 0.3s ease; }
+
+.q-explanation strong { color: var(--accent3); }
+
+.quiz-controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent2), var(--accent1));
+  color: white;
+  box-shadow: 0 4px 15px rgba(124,58,237,0.3);
+}
+
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(124,58,237,0.4); }
+
+.btn-secondary {
+  background: var(--card2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover { border-color: var(--accent1); color: var(--accent1); }
+
+/* ===== MINDMAP ===== */
+.mindmap-container {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+.mindmap-title {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 28px;
+  color: var(--accent1);
+}
+
+.mindmap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mm-branch {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.mm-node {
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  text-align: center;
+  min-width: 120px;
+}
+
+.mm-node.root { background: linear-gradient(135deg, var(--accent2), var(--accent1)); color: white; }
+.mm-node.amber { background: rgba(245,158,11,0.2); color: var(--accent4); border: 1px solid rgba(245,158,11,0.3); }
+.mm-node.blue { background: rgba(0,212,255,0.2); color: var(--accent1); border: 1px solid rgba(0,212,255,0.3); }
+.mm-node.green { background: rgba(16,185,129,0.2); color: var(--accent3); border: 1px solid rgba(16,185,129,0.3); }
+
+.mm-leaves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding-top: 8px;
+}
+
+.mm-leaf {
+  padding: 6px 12px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--text2);
+}
+
+/* ===== SUMMARY SECTION ===== */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.sum-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  border-top: 3px solid var(--sum-color, var(--accent1));
+}
+
+.sum-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--sum-color, var(--accent1));
+}
+
+.sum-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sum-card ul li {
+  font-size: 0.88rem;
+  color: var(--text2);
+  padding-right: 20px;
+  position: relative;
+  line-height: 1.6;
+}
+
+.sum-card ul li::before {
+  content: '◆';
+  position: absolute;
+  right: 0;
+  color: var(--sum-color, var(--accent1));
+  font-size: 0.6rem;
+  top: 5px;
+}
+
+/* ===== CONNECTIONS ===== */
+.connection-box {
+  background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(0,212,255,0.1));
+  border: 1px solid rgba(124,58,237,0.3);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.connection-box h2 {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--accent2), var(--accent1));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.connection-flow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.flow-item {
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.flow-arrow {
+  font-size: 1.5rem;
+  color: var(--text2);
+}
+
+/* ===== CHECKLIST ===== */
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--card2);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+
+.check-item:hover { border-color: var(--border); }
+.check-item.done { border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.05); }
+
+.check-box {
+  width: 22px; height: 22px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  margin-top: 1px;
+}
+
+.check-item.done .check-box {
+  background: var(--accent3);
+  border-color: var(--accent3);
+}
+
+.check-text {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.check-item.done .check-text { text-decoration: line-through; color: var(--text2); }
+
+/* ===== HIGHLIGHT BOX ===== */
+.highlight-box {
+  background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(239,68,68,0.05));
+  border: 1px solid rgba(245,158,11,0.3);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.highlight-box .hb-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent4);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.highlight-box ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.highlight-box ul li {
+  font-size: 0.9rem;
+  color: var(--text);
+  padding-right: 20px;
+  position: relative;
+  line-height: 1.7;
+}
+
+.highlight-box ul li::before {
+  content: '⚡';
+  position: absolute;
+  right: 0;
+  font-size: 0.75rem;
+  top: 3px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .header { padding: 12px 16px; }
+  .header-title { font-size: 1rem; }
+  .progress-track { width: 100px; }
+  .nav-tabs { padding: 16px 16px 0; }
+  .main { padding: 16px; }
+  .section-title { font-size: 1.4rem; }
+  .content-grid { grid-template-columns: 1fr; }
+  .chapter-grid { grid-template-columns: 1fr; }
+  .mm-branch { grid-template-columns: 1fr; }
+}
+
+/* ===== SCROLL ANIMATION ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== FULL SECTION HEADER COLORS ===== */
+.ch4-title { color: var(--accent4); }
+.ch5-title { color: var(--accent1); }
+.ch6-title { color: var(--accent3); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div><div class="header-title">🎓 Internet Technology</div><div style="font-size:14px;color:#00d4ff;margin-top:4px;font-weight:bold;">Ussef Mo7ammed</div></div>
+  <div class="progress-bar-wrap">
+    <span class="progress-label" id="progressLabel">التقدم: 0%</span>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV TABS -->
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="showSection('home')">🏠 الرئيسية</button>
+  <button class="tab-btn" onclick="showSection('ch4')">📡 <span>الفصل 4</span> <span class="tab-badge">Wireless</span></button>
+  <button class="tab-btn" onclick="showSection('ch5')">🔍 <span>الفصل 5</span> <span class="tab-badge">Index</span></button>
+  <button class="tab-btn" onclick="showSection('ch6')">🛡️ <span>الفصل 6</span> <span class="tab-badge">Proxy</span></button>
+  <button class="tab-btn" onclick="showSection('connections')">🔗 الربط بين الفصول</button>
+  <button class="tab-btn" onclick="showSection('quiz')">⚡ أسئلة الامتحان</button>
+  <button class="tab-btn" onclick="showSection('checklist')">✅ قائمة المراجعة</button>
+</nav>
+
+<!-- ============ MAIN ============ -->
+<main class="main">
+
+<!-- ===== HOME ===== -->
+<section id="home" class="section active">
+  <div class="section-header">
+    <div class="section-title">مرحباً بك في المذاكرة التفاعلية 👋</div>
+    <div class="section-desc">اضغط على أي فصل تبدأ منه — كل حاجة مرتبة ومشروحة بالعربي</div>
+  </div>
+
+  <div class="chapter-grid">
+    <div class="chapter-card ch4 reveal" onclick="showSection('ch4')">
+      <span class="card-icon">📡</span>
+      <div class="card-chapter">Chapter 4</div>
+      <div class="card-title">Wireless Internet Technology</div>
+      <div class="card-topics">أنواع الموجات • Bluetooth • Satellite • أجيال الشبكات 1G→5G • أنواع الهوائيات</div>
+    </div>
+    <div class="chapter-card ch5 reveal" onclick="showSection('ch5')" style="transition-delay:0.1s">
+      <span class="card-icon">🔍</span>
+      <div class="card-chapter">Chapter 5</div>
+      <div class="card-title">Index Server</div>
+      <div class="card-topics">كيف يعمل السيرش • Content vs Full-Text • Boolean Operators • Wildcard • Regular Expressions</div>
+    </div>
+    <div class="chapter-card ch6 reveal" onclick="showSection('ch6')" style="transition-delay:0.2s">
+      <span class="card-icon">🛡️</span>
+      <div class="card-chapter">Chapter 6</div>
+      <div class="card-title">Proxy Server</div>
+      <div class="card-topics">أنواع الـ Proxy • Forward vs Reverse • Caching • Content Filtering • Anonymous Proxy</div>
+    </div>
+  </div>
+
+  <div class="highlight-box reveal" style="transition-delay:0.3s">
+    <div class="hb-title">⚠️ أهم تركات الامتحان (مشتركة بين الفصول)</div>
+    <ul>
+      <li>الفرق بين Forward Proxy و Reverse Proxy — ده بيجي دايماً</li>
+      <li>الفرق بين Content Indexing و Full-Text Indexing</li>
+      <li>مشكلة الـ Slow Server في Index Search وازاي تتحل</li>
+      <li>مقارنة أجيال الشبكات 1G حتى 5G (الـ Data Rate والـ Standards)</li>
+      <li>أنواع الـ Propagation: Ground Wave, Sky Wave, Line of Sight</li>
+      <li>Boolean Operators ورتبة التقييم (AND قبل OR)</li>
+      <li>GEO vs LEO Satellites</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== CHAPTER 4 ===== -->
+<section id="ch4" class="section">
+  <div class="section-header">
+    <div class="section-title ch4-title">📡 الفصل الرابع: Wireless Internet Technology</div>
+    <div class="section-desc">كل حاجة عن الإرسال اللاسلكي — من الموجات للـ 5G</div>
+  </div>
+
+  <!-- Transmission Types -->
+  <div class="content-grid">
+    <div class="content-block reveal">
+      <div class="block-header" onclick="toggleBlock(this)">
+        <div class="block-icon amber">📻</div>
+        <div class="block-title">أنواع طرق الإرسال اللاسلكي</div>
+        <div class="block-toggle">▼</div>
+      </div>
+      <div class="block-body">
+        <table class="compare-table">
+          <tr><th>النوع</th><th>الوصف</th><th>مثال</th></tr>
+          <tr><td><strong>Ground Wave</strong></td><td>الموجات بتتبع انحناء الأرض — ترددات منخفضة</td><td>AM Radio</td></tr>
+          <tr><td><strong>Sky Wave</strong></td><td>الموجات بتنعكس على الـ Ionosphere — بتوصل أبعد من الأفق</td><td>Shortwave Radio</td></tr>
+          <tr><td><strong>Line of Sight (LOS)</strong></td><td>موجات عالية الترددات — بتحتاج مسار مباشر بدون عوائق</td><td>Microwave, 5G, Satellite</td></tr>
+        </table>
+        <div class="exam-item tip"><div class="exam-item-label">⭐ تركة امتحان</div><div class="exam-item-text">Ground Wave تناسب المسافات الطويلة على سطح الأرض. Sky Wave بتستخدم الـ Ionosphere كمرآة. LOS بتتأثر بالحواجز والطقس.</div></div>
+      </div>
+    </div>
+
+    <div class="content-block reveal">
+      <div class="block-header" onclick="toggleBlock(this)">
+        <div class="block-icon blue">📶</div>
+        <div class="block-title">أنواع التقنيات اللاسلكية</div>
+        <div class="block-toggle">▼</div>
+      </div>
+      <div class="block-body">
+        <div class="exam-item concept"><div class="exam-item-label">🔵 Bluetooth</div><div class="exam-item-text">• ترددات: 2.4 GHz ISM<br>• مسافة: 10–100 متر<br>• سرعة: حتى 3 Mbps<br>• استخدام: سماعات، ساعات ذكية، Keyboards</div></div>
+        <div class="exam-item example"><div class="exam-item-label">🟢 Infrared (IR)</div><div class="exam-item-text">• مسافة: 1–10 متر فقط<br>• يحتاج Line of Sight مباشر<br>• سرعة: حتى 16 Mbps<br>• استخدام: ريموت كنترول</div></div>
+        <div class="exam-item formula"><div class="exam-item-label">🟣 Radio Waves</div><div class="exam-item-text">• ترددات: 3 kHz – 300 GHz<br>• أنواع: AM, FM, UHF, VHF<br>• ميزة: بيعدي الحواجز، مسافة طويلة</div></div>
+        <div class="exam-item tip"><div class="exam-item-label">🔵 Microwave</div><div class="exam-item-text">• ترددات: 1–300 GHz<br>• يحتاج LOS<br>• أنواع: Terrestrial, Satellite, Wi-Fi</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Antennas -->
+  <div class="content-block reveal" style="margin-bottom:20px">
+    <div class="block-header" onclick="toggleBlock(this)">
+      <div class="block-icon amber">📡</div>
+      <div class="block-title">أنواع الهوائيات Antenna Types</div>
+      <div class="block-toggle">▼</div>
+    </div>
+    <div class="block-body">
+      <table class="compare-table">
+        <tr><th>الهوائي</th><th>الخصائص</th><th>الاستخدام</th></tr>
+        <tr><td><strong>Dipole</strong></td><td>Omnidirectional — بسيط</td><td>FM Radio, Wi-Fi</td></tr>
+        <tr><td><strong>Parabolic</strong></td><td>Directional — High Gain</td><td>Satellite</td></tr>
+        <tr><td><strong>Yagi</strong></td><td>Directional</td><td>TV Reception, Point-to-Point</td></tr>
+        <tr><td><strong>Patch</strong></td><td>Compact — صغير</td><td>Mobile phones, GPS</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Satellite -->
+  <div class="content-block reveal" style="margin-bottom:20px">
+    <div class="block-header" onclick="toggleBlock(this)">
+      <div class="block-icon blue">🛰️</div>
+      <div class="block-title">Satellite Communication — GEO vs LEO</div>
+      <div class="block-toggle">▼</div>
+    </div>
+    <div class="block-body">
+      <table class="compare-table">
+        <tr><th>المقارنة</th><th>GEO (Geostationary)</th><th>LEO (Low Earth Orbit)</th></tr>
+        <tr><td>الارتفاع</td><td>36,000 كم (22,300 ميل)</td><td>أقل من 500 ميل / 160–2000 كم</td></tr>
+        <tr><td>عدد الأقمار</td><td>3 أقمار تكفي للتغطية الكاملة</td><td>يحتاج constellation كاملة</td></tr>
+        <tr><td>التأخير (Latency)</td><td>عالي 250–300 ms</td><td>منخفض جداً</td></tr>
+        <tr><td>الاستخدامات</td><td>TV Broadcast, Long-distance Telecom, Military</td><td>Low-power devices, Mobile</td></tr>
+        <tr><td>المدة في المدار</td><td>24 ساعة (ثابت)</td><td>ساعتين للدورة</td></tr>
+      </table>
+      <div class="exam-item warning"><div class="exam-item-label">⚠️ مهم جداً</div><div class="exam-item-text">الـ GEO يكفيه 3 أقمار فقط لتغطية الأرض كلها. الـ LEO بيحتاج عدد كبير من الأقمار لكنه أسرع وأقل تأخيراً.</div></div>
+    </div>
+  </div>
+
+  <!-- Cellular Generations -->
+  <div class="content-block reveal" style="margin-bottom:20px">
+    <div class="block-header" onclick="toggleBlock(this)">
+      <div class="block-icon green">📱</div>
+      <div class="block-title">أجيال شبكات الخلوي 1G → 5G</div>
+      <div class="block-toggle">▼</div>
+    </div>
+    <div class="block-body">
+      <table class="compare-table">
+        <tr><th>الجيل</th><th>الفترة</th><th>التقنية</th><th>السرعة</th><th>المعيار</th></tr>
+        <tr><td><strong>1G</strong></td><td>1980s</td><td>Analog</td><td>صوت فقط</td><td>AMPS, NMT</td></tr>
+        <tr><td><strong>2G</strong></td><td>1990s</td><td>Digital</td><td>9.6–14.4 kbps</td><td>GSM, CDMA, TDMA</td></tr>
+        <tr><td><strong>3G</strong></td><td>2000s</td><td>Packet+Circuit</td><td>384 kbps – 2 Mbps</td><td>UMTS, CDMA2000</td></tr>
+        <tr><td><strong>4G</strong></td><td>2010s</td><td>All-IP</td><td>100 Mbps – 1 Gbps</td><td>LTE, WiMAX</td></tr>
+        <tr><td><strong>5G</strong></td><td>2020s</td><td>Next-Gen</td><td>1–20 Gbps</td><td>3GPP Release 15+</td></tr>
+      </table>
+      <div class="exam-item tip"><div class="exam-item-label">⭐ الفروق المهمة</div><div class="exam-item-text"><strong>2G جاب:</strong> SMS، تشفير، Digital<br><strong>3G جاب:</strong> Internet على الموبايل، Video Calling<br><strong>4G جاب:</strong> HD Streaming، MIMO، Low Latency<br><strong>5G جاب:</strong> IoT، VR/AR، Ultra-Low Latency (1-10ms)، Massive MIMO</div></div>
+      <div class="exam-item warning"><div class="exam-item-label">⚠️ تركة</div><div class="exam-item-text">2.5G = GPRS | 2.75G = EDGE | وهما امتداد لـ 2G وبيجوا في الامتحان!</div></div>
+    </div>
+  </div>
+
+  <!-- RF Bands -->
+  <div class="content-block reveal" style="margin-bottom:20px">
+    <div class="block-header" onclick="toggleBlock(this)">
+      <div class="block-icon purple">🌊</div>
+      <div class="block-title">نطاقات الترددات RF Bands</div>
+      <div class="block-toggle">▼</div>
+    </div>
+    <div class="block-body">
+      <div class="tags">
+        <span class="tag green">2.4 GHz: مسافة أطول، Wi-Fi, Bluetooth، تشويش أكثر</span>
+        <span class="tag blue">5 GHz: سرعة أعلى، مسافة أقل، تشويش أقل</span>
+        <span class="tag purple">6 GHz: Wi-Fi 6E، باندويدث ضخم، الأحدث</span>
+      </div>
+      <div class="exam-item concept"><div class="exam-item-label">القاعدة</div><div class="exam-item-text">ترددات أقل = مسافة أطول وأكثر اختراقاً للحواجز. ترددات أعلى = سرعة أكثر وباندويدث أوسع لكن مسافة أقل.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHAPTER 5 ===== -->
+<section id="ch5" class="section">
+  <div class="section-header">
+    <div class="section-title ch5-title">🔍 الفصل الخامس: Index Server</div>
+    <div class="section-desc">ازاي محركات البحث بتشتغل وازاي تكتب Query صح</div>
+  </div>
+
+  <!-- What is Index Server -->
+  <div class="content-block reveal" style="margin-bottom:20px">
+    <div class="block-header" onclick="toggleBlock(this)">
+      <div class="block-icon blue">💡</div>
+      <div class="block-title">ما هو Index Server؟</div>
+      <div class="block-toggle">▼</div>
+    </div>
+    <div class="block-body">
+      <div class="exam-item concept"><div class="exam-item-label">التعريف</div><div class="exam-item-text">Index Server بدأ كـ Content Indexer (CI) — بيفهرس محتوى الوثائق وخصائصها. اتطور لحل بحث كامل على الويب.</div></div>
+      <div class="tags">
+        <span class="tag blue">Low Resource Overhead</span>
+        <span class="tag green">Dynamic Corpus Detection</span>
+        <span class="tag purple">24/7 Querying</span>
+        <span class="tag amber">Multilingual</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <div class="content-block reveal" style="margin-bottom:20px">
+    <div class="block-header" onclick="toggleBlock(this)">
+      <div class="block-icon green">⚙️</div>
+      <div class="block-title">كيف يعمل Index Search — Parallel Pipeline</div>
+      <div class="block-toggle">▼</div>
+    </div>
+    <div class="block-body">
+      <div class="exam-item concept"><div class="exam-item-label">الخطوات</div><div class="exam-item-text">
+        1️⃣ <strong>Distribute Query</strong>: الـ Query بيتبعت لكل Index Servers بالتوازي<br>
+        2️⃣ <strong>Each Server Returns Top-K</strong>: كل سيرفر بيرجع أحسن k نتيجة عنده<br>
+        3️⃣ <strong>Aggregator Merges</strong>: بيجمع النتائج ويرتبها في قائمة نهائية
+      </div></div>
+      <div class="exam-item warning"><div class="exam-item-label">⚠️ المشكلة الرئيسية — Slow Server Problem</div><div class="exam-item-text">الـ Aggregator لازم ينتظر كل الـ Index Servers. سيرفر واحد بطيء = الكل بيتأخر!<br><strong>الحل:</strong> Terminate القديم في المنتصف → نتيجة سريعة لكن جودة أقل</div></div>
+    </div>
+  </div>
+
+  <!-- Indexing Methods -->
+  <div class="content-grid">
+    <div class="content-block reveal">
+      <div class="block-header" onclick="toggleBlock(this)">
+        <div class="block-icon blue">📄</div>
+        <div class="block-title">Content Indexing</div>
+        <div class="block-toggle">▼</div>
+      </div>
+      <div class="block-body">
+        <div class="exam-item concept"><div class="exam-item-label">ما هو؟</div><div class="exam-item-text">بيفهرس خصائص وحقول محددة في الوثيقة — مش كل الكلام. بيستخدم Filters لتحليل هيكل الوثيقة.</div></div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:6px; font-size:0.88rem; color:var(--text2);">
+          <li>🔹 Filters بتحدد نوع وهيكل الوثيقة</li>
+          <li>🔹 ممكن تكتب Custom Filters</li>
+          <li>🔹 Default Filters: HTML, Word, Excel</li>
+          <li>🔹 <strong style="color:var(--accent3)">أسرع في البحث</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-block reveal">
+      <div class="block-header" onclick="toggleBlock(this)">
+        <div class="block-icon purple">📚</div>
+        <div class="block-title">Full-Text Indexing</div>
+        <div class="block-toggle">▼</div>
+      </div>
+      <div class="block-body">
+        <div class="exam-item concept"><div class="exam-item-label">ما هو؟</div><div class="exam-item-text">بيفهرس كل كلمة في كل وثيقة — مش خصائص بس. أكثر شمولاً لكن أبطأ وأكثر استهلاكاً للموارد.</div></div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:6px; font-size:0.88rem; color:var(--text2);">
+          <li>🔹 Comprehensive Coverage — مفيش حاجة بتتفوت</li>
+          <li>🔹 <strong style="color:var(--accent5)">أبطأ في البحث</strong></li>
+          <li>🔹 الحل: Front-End Filtering — فلتر قبل البحث</li>
+        </ul>
+        <div class="exam-item tip" style="margin-top:12px"><div class="exam-item-label">⭐ المقارنة المهمة</div><div class="exam-item-text">Content: أسرع، محدود | Full-Text: أبطأ، أشمل</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Query Components -->
+  <div class="content-block reveal" style="margin-bottom:20px; margin-top:20px">
+    <div class="block-header" onclick="toggleBlock(this)">
+      <div class="block-icon amber">🧩</div>
+      <div class="block-title">مكونات الـ Query الثلاثة</div>
+      <div class="block-toggle">▼</div>
+    </div>
+    <div class="block-body">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:12px">
+        <div class="exam-item concept"><div class="exam-item-label">1. Query Scope</div><div class="exam-item-text">فين تدور؟ — أي Directories أو Virtual Roots</div></div>
+        <div class="exam-item formula"><div class="exam-item-label">2. Restrictions</div><div class="exam-item-text">قيود: Keywords, Properties, Dates, File Types</div></div>
+        <div class="exam-item example"><div class="exam-item-label">3. Result Set</div><div class="exam-item-text">النتائج المطابقة مرتبة وبتتبعت للمستخدم</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boolean Operators -->
+  <div class="content-block reveal" style="margin-bottom:20px">
+    <div class="block-header" onclick="toggleBlock(this)">
+      <div class="block-icon blue">🔣</div>
+      <div class="block-title">Boolean Operators — الأكثر مجيئاً في الامتحان</div>
+      <div class="block-toggle">▼</div>
+    </div>
+    <div class="block-body">
+      <table class="compare-table">
+        <tr><th>الـ Operator</th><th>الرمز</th><th>المعنى</th><th>مثال</th></tr>
+        <tr><td><strong>AND</strong></td><td>&</td><td>الاثنين موجودين في الوثيقة</td><td>vote AND republican</td></tr>
+        <tr><td><strong>OR</strong></td><td>|</td><td>أي من الاثنين موجود</td><td>Dole OR Kemp</td></tr>
+        <tr><td><strong>NOT</strong></td><td>!</td><td>الكلمة غير موجودة</td><td>Newt AND NOT Bill</td></tr>
+        <tr><td><strong>NEAR (~)</strong></td><td>~</td><td>الكلمتين قريبتين من بعض</td><td>driving ~ ranges</td></tr>
+        <tr><td><strong>" "</strong></td><td>""</td><td>Exact Phrase Match</td><td>"Barnes and Noble"</td></tr>
+      </table>
+      <div class="exam-item warning"><div class="exam-item-label">⚠️ قاعدة الأولوية — Precedence</div><div class="exam-item-text"><strong>AND يتقيّم قبل OR</strong><br>مثال: x AND y OR z = (x AND y) OR z<br>عشان تغير الترتيب استخدم القوسين!</div></div>
+      <div class="exam-item example"><div class="exam-item-label">🟢 مثال NEAR</div><div class="exam-item-text">"Driving ranges are a golfer's favorite" → كلمتين جنب بعض = Rank أعلى<br>"The average driving age today ranges between" → بينهم 3 كلمات = Rank أقل</div></div>
+    </div>
+  </div>
+
+  <!-- Wildcard & Stemming -->
+  <div class="content-grid">
+    <div class="content-block reveal">
+      <div class="block-header" onclick="toggleBlock(this)">
+        <div class="block-icon green">✳️</div>
+        <div class="block-title">Wildcard & Word Stemming</div>
+        <div class="block-toggle">▼</div>
+      </div>
+      <div class="block-body">
+        <div class="exam-item concept"><div class="exam-item-label">* Wildcard (نجمة واحدة)</div><div class="exam-item-text">بيبحث عن كل الكلمات اللي بتبدأ بالبادئة دي<br><strong>مثال:</strong> govern* → govern, government, governor</div></div>
+        <div class="exam-item formula"><div class="exam-item-label">** Word Stemming (نجمتين)</div><div class="exam-item-text">بيبحث عن كل الأشكال النحوية للكلمة<br><strong>مثال:</strong> fly** → flying, flown, flew</div></div>
+      </div>
+    </div>
+
+    <div class="content-block reveal">
+      <div class="block-header" onclick="toggleBlock(this)">
+        <div class="block-icon purple">🔤</div>
+        <div class="block-title">Relational Operators</div>
+        <div class="block-toggle">▼</div>
+      </div>
+      <div class="block-body">
+        <div class="exam-item concept"><div class="exam-item-label">الصيغة العامة</div><div class="exam-item-text">@ &lt;property&gt; &lt;operator&gt; &lt;value&gt;</div></div>
+        <table class="compare-table">
+          <tr><th>مثال</th><th>المعنى</th></tr>
+          <tr><td>@size &lt; 4000</td><td>حجم أقل من 4000 بايت</td></tr>
+          <tr><td>@DocAuthor = Robert</td><td>كاتبه Robert</td></tr>
+          <tr><td>@DocWordCount &gt;= 2000</td><td>عدد الكلمات ≥ 2000</td></tr>
+          <tr><td>@Rank &gt; 500</td><td>الترتيب أكبر من 500</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Property Value & Free Text -->
+  <div class="content-grid" style="margin-top:20px">
+    <div class="content-block reveal">
+      <div class="block-header" onclick="toggleBlock(this)">
+        <div class="block-icon amber">📝</div>
+        <div class="block-title">Free Text Queries</div>
+        <div class="block-toggle">▼</div>
+      </div>
+      <div class="block-body">
+        <div class="exam-item concept"><div class="exam-item-label">ما هو؟</div><div class="exam-item-text">بحث بالمعنى مش بالكلمة بالظبط — بيحاكي اللغة الطبيعية</div></div>
+        <div class="exam-item example"><div class="exam-item-label">الصيغة</div><div class="exam-item-text">لازم يبدأ بـ <strong>$contents</strong><br>مثال: $contents How do I configure an Ethernet card?<br>بيرجع كلام عن: configuring, network card, Ethernet…</div></div>
+      </div>
+    </div>
+
+    <div class="content-block reveal">
+      <div class="block-header" onclick="toggleBlock(this)">
+        <div class="block-icon blue">🔣</div>
+        <div class="block-title">Regular Expression Syntax</div>
+        <div class="block-toggle">▼</div>
+      </div>
+      <div class="block-body">
+        <div class="exam-item concept"><div class="exam-item-label">الصيغة</div><div class="exam-item-text"># &lt;property&gt; &lt;pattern&gt;<br>مثال: #filename *.htm</div></div>
+        <table class="compare-table">
+          <tr><th>الرمز</th><th>المعنى</th></tr>
+          <tr><td>*</td><td>أي عدد من الحروف</td></tr>
+          <tr><td>.</td><td>نقطة أو نهاية الكلمة</td></tr>
+          <tr><td>?</td><td>حرف واحد أي كان</td></tr>
+          <tr><td>|</td><td>Escape character</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHAPTER 6 ===== -->
+<section id="ch6" class="section">
+  <div class="section-header">
+    <div class="section-title ch6-title">🛡️ الفصل السادس: Proxy Server</div>
+    <div class="section-desc">الوسيط بين المستخدم والإنترنت — أنواعه واستخداماته</div>
+  </div>
+
+  <!-- What is Proxy -->
+  <div class="content-block reveal" style="margin-bottom:20px">
+    <div class="block-header" onclick="toggleBlock(this)">
+      <div class="block-icon green">💡</div>
+      <div class="block-title">ما هو Proxy Server؟</div>
+      <div class="block-toggle">▼</div>
+    </div>
+    <div class="block-body">
+      <div class="exam-item concept"><div class="exam-item-label">التعريف</div><div class="exam-item-text">وسيط بين العميل والسيرفر — بيقيّم الطلبات ويحولها وأحياناً يفلترها. معظم الـ Proxies دلوقتي هي Web Proxies.</div></div>
+      <div class="connection-flow">
+        <div class="flow-item" style="background:rgba(0,212,255,0.15);color:var(--accent1)">Client Request</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item" style="background:rgba(124,58,237,0.15);color:#a78bfa">Proxy Evaluates</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item" style="background:rgba(16,185,129,0.15);color:var(--accent3)">Server Response</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Types of Proxy -->
+  <div class="content-block reveal" style="margin-bottom:20px">
+    <div class="block-header" onclick="toggleBlock(this)">
+      <div class="block-icon amber">🗂️</div>
+      <div class="block-title">أنواع الـ Proxy — الأهم في الامتحان</div>
+      <div class="block-toggle">▼</div>
+    </div>
+    <div class="block-body">
+      <table class="compare-table">
+        <tr><th>النوع</th><th>الوصف</th><th>المميز</th></tr>
+        <tr><td><strong>Gateway / Tunneling</strong></td><td>بيمرر الطلبات بدون تعديل</td><td>Transparent للكلاينت والسيرفر</td></tr>
+        <tr><td><strong>Forward Proxy</strong></td><td>داخل الشبكة الداخلية — بيوصل الكلاينت للإنترنت</td><td>الكلاينت بيحدد السيرفر صراحةً</td></tr>
+        <tr><td><strong>Reverse Proxy</strong></td><td>قدام السيرفرات — بيظهر كسيرفر عادي للعملاء</td><td>Load Balancing, Caching, Security</td></tr>
+        <tr><td><strong>Open Proxy</strong></td><td>أي حد على الإنترنت يقدر يستخدمه</td><td>Anonymous Browsing</td></tr>
+        <tr><td><strong>Dynamic Proxy</strong></td><td>بيتعمل Runtime في Java</td><td>java.lang.reflect.Proxy</td></tr>
+      </table>
+      <div class="exam-item warning"><div class="exam-item-label">⚠️ الفرق المهم</div><div class="exam-item-text"><strong>Forward:</strong> بيخدم العملاء الداخليين → يوصلهم للإنترنت<br><strong>Reverse:</strong> بيحمي السيرفرات الداخلية → العملاء خارجيين ومش عارفين بالسيرفرات الحقيقية</div></div>
+    </div>
+  </div>
+
+  <!-- Why Reverse Proxy -->
+  <div class="content-block reveal" style="margin-bottom:20px">
+    <div class="block-header" onclick="toggleBlock(this)">
+      <div class="block-icon blue">🔄</div>
+      <div class="block-title">ليه نستخدم Reverse Proxy؟</div>
+      <div class="block-toggle">▼</div>
+    </div>
+    <div class="block-body">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px;">
+        <div class="exam-item concept"><div class="exam-item-label">SSL Acceleration</div><div class="exam-item-text">بيعمل التشفير على Hardware منفصل — بيخفف حمل السيرفر</div></div>
+        <div class="exam-item concept"><div class="exam-item-label">Load Balancing</div><div class="exam-item-text">بيوزع الطلبات على عدة سيرفرات</div></div>
+        <div class="exam-item concept"><div class="exam-item-label">Static Content Caching</div><div class="exam-item-text">بيحفظ الصور والملفات الثابتة</div></div>
+        <div class="exam-item concept"><div class="exam-item-label">Compression</div><div class="exam-item-text">بيضغط المحتوى لتقليل الباندويدث</div></div>
+        <div class="exam-item concept"><div class="exam-item-label">Spoon Feeding</div><div class="exam-item-text">بيكاش المحتوى ويبعته للكلاينت البطيئين تدريجياً</div></div>
+        <div class="exam-item concept"><div class="exam-item-label">Security Layer</div><div class="exam-item-text">بيحمي من هجمات OS والسيرفر</div></div>
+        <div class="exam-item concept"><div class="exam-item-label">Extranet Publishing</div><div class="exam-item-text">بيعرض خدمات داخلية للإنترنت مع إخفاء الباقي</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Uses of Proxy -->
+  <div class="content-grid">
+    <div class="content-block reveal">
+      <div class="block-header" onclick="toggleBlock(this)">
+        <div class="block-icon red">🔒</div>
+        <div class="block-title">Content Filtering Proxy</div>
+        <div class="block-toggle">▼</div>
+      </div>
+      <div class="block-body">
+        <div class="exam-item concept"><div class="exam-item-label">الوظيفة</div><div class="exam-item-text">بيتحكم في المحتوى اللي بيعدي على الشبكة — بيستخدم في المدارس والشركات</div></div>
+        <div class="exam-item example"><div class="exam-item-label">طرق الفلترة</div><div class="exam-item-text">
+          🔸 <strong>URL / DNS Blacklists</strong>: حجب مواقع معروفة<br>
+          🔸 <strong>URL Regex Filtering</strong>: نمط الـ URL<br>
+          🔸 <strong>MIME Filtering</strong>: حجب أنواع ملفات معينة<br>
+          🔸 <strong>Keyword Filtering</strong>: فحص الكلمات في المحتوى
+        </div></div>
+        <div class="exam-item tip"><div class="exam-item-label">بروتوكول مهم</div><div class="exam-item-text">ICAP = بروتوكول امتداد الكاش — بيدعم Plug-in extensions</div></div>
+      </div>
+    </div>
+
+    <div class="content-block reveal">
+      <div class="block-header" onclick="toggleBlock(this)">
+        <div class="block-icon green">💾</div>
+        <div class="block-title">Caching Proxy — الأهم تاريخياً</div>
+        <div class="block-toggle">▼</div>
+      </div>
+      <div class="block-body">
+        <div class="exam-item concept"><div class="exam-item-label">كيف يعمل؟</div><div class="exam-item-text">بيحفظ نسخ محلية من المحتوى المطلوب كتير. لو الطلب موجود في الكاش → بيرجعه فوراً بدون ما يروح للسيرفر الأصلي</div></div>
+        <div class="exam-item warning"><div class="exam-item-label">⭐ حقيقة تاريخية مهمة</div><div class="exam-item-text">Caching Proxies كانت أول نوع Proxy اتعمل على الإطلاق!</div></div>
+        <div class="tags">
+          <span class="tag green">Reduced Bandwidth</span>
+          <span class="tag blue">Faster Performance</span>
+          <span class="tag amber">Lower Hardware Cost</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Translation & More -->
+  <div class="content-grid" style="margin-top:20px">
+    <div class="content-block reveal">
+      <div class="block-header" onclick="toggleBlock(this)">
+        <div class="block-icon purple">🌐</div>
+        <div class="block-title">Translation Proxy</div>
+        <div class="block-toggle">▼</div>
+      </div>
+      <div class="block-body">
+        <div class="exam-item concept"><div class="exam-item-label">الوظيفة</div><div class="exam-item-text">بيترجم المحتوى للجمهور الدولي بدون تعديل الموقع الأصلي</div></div>
+        <div class="exam-item example"><div class="exam-item-label">الأنواع</div><div class="exam-item-text">Machine Translation → أسرع وأرخص<br>Human Translation → أدق وأفضل للمحتوى المهم<br>Hybrid → الاثنين معاً</div></div>
+      </div>
+    </div>
+
+    <div class="content-block reveal">
+      <div class="block-header" onclick="toggleBlock(this)">
+        <div class="block-icon amber">🔗</div>
+        <div class="block-title">استخدامات إضافية للـ Proxy</div>
+        <div class="block-toggle">▼</div>
+      </div>
+      <div class="block-body">
+        <div class="exam-item concept"><div class="exam-item-label">DNS Proxy</div><div class="exam-item-text">بيستقبل DNS Queries من الشبكة الداخلية ويحولها للـ External DNS Server</div></div>
+        <div class="exam-item tip"><div class="exam-item-label">Anonymous Proxy</div><div class="exam-item-text">بيخفي الـ IP Address ويحمي الخصوصية</div></div>
+        <div class="exam-item example"><div class="exam-item-label">Logging & Eavesdropping</div><div class="exam-item-text">بيسجل كل البيانات اللي بتعدي — للـ Auditing أو للاستخدام الخبيث</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-block reveal" style="margin-top:20px; margin-bottom:20px">
+    <div class="block-header" onclick="toggleBlock(this)">
+      <div class="block-icon red">❓</div>
+      <div class="block-title">هل الـ Proxy ممكن يحل محل Web Server؟</div>
+      <div class="block-toggle">▼</div>
+    </div>
+    <div class="block-body">
+      <div class="exam-item warning"><div class="exam-item-label">الإجابة: نعم ولا</div><div class="exam-item-text">
+        ✅ بيعمل كتير من وظائف الـ Web Server<br>
+        ❌ <strong>لا يخدم Static Content مباشرة</strong> (بس من الكاش)<br>
+        ❌ <strong>مش DMZ-Ready</strong> — مش مناسب كـ Public-Facing Edge Server بدون تأمين إضافي
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONNECTIONS ===== -->
+<section id="connections" class="section">
+  <div class="section-header">
+    <div class="section-title">🔗 ربط الفصول الثلاثة معاً</div>
+    <div class="section-desc">الفكرة الكبيرة — الفصول دي بتكمل بعضها</div>
+  </div>
+
+  <div class="connection-box reveal">
+    <h2>🌐 رحلة البيانات — من الهواء للمستخدم</h2>
+    <div class="connection-flow">
+      <div class="flow-item" style="background:rgba(245,158,11,0.15);color:var(--accent4)">📡 Wireless (Ch4)<br>البيانات بتتنقل لاسلكياً</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item" style="background:rgba(16,185,129,0.15);color:var(--accent3)">🛡️ Proxy (Ch6)<br>بيستقبل الطلب ويفلتره</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item" style="background:rgba(0,212,255,0.15);color:var(--accent1)">🔍 Index (Ch5)<br>السيرش يلاقي المحتوى</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item" style="background:rgba(124,58,237,0.15);color:#a78bfa">✅ النتيجة للمستخدم</div>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div class="content-block reveal">
+      <div class="block-header" onclick="toggleBlock(this)">
+        <div class="block-icon amber">🔗</div>
+        <div class="block-title">Caching في الـ Proxy vs الـ Index</div>
+        <div class="block-toggle">▼</div>
+      </div>
+      <div class="block-body">
+        <div class="exam-item tip"><div class="exam-item-label">Index Server</div><div class="exam-item-text">بيعمل Index للمحتوى عشان يقدر يرجع نتائج سريعة من غير ما يفتش كل مرة</div></div>
+        <div class="exam-item tip"><div class="exam-item-label">Proxy Server</div><div class="exam-item-text">بيحفظ Cache للصفحات عشان ما يطلبها من الأصل كل مرة</div></div>
+        <div class="exam-item concept"><div class="exam-item-label">الفكرة المشتركة</div><div class="exam-item-text">الاثنين بيستخدموا الـ Caching لتوفير الوقت والباندويدث!</div></div>
+      </div>
+    </div>
+
+    <div class="content-block reveal">
+      <div class="block-header" onclick="toggleBlock(this)">
+        <div class="block-icon blue">🔗</div>
+        <div class="block-title">Security في الـ Proxy vs اللاسلكي</div>
+        <div class="block-toggle">▼</div>
+      </div>
+      <div class="block-body">
+        <div class="exam-item warning"><div class="exam-item-label">Wireless Challenge</div><div class="exam-item-text">الإشارة اللاسلكية ممكن حد يقطعها — محتاج تشفير (WPA3, VPN)</div></div>
+        <div class="exam-item warning"><div class="exam-item-label">Proxy Solution</div><div class="exam-item-text">Anonymous Proxy بيخفي الـ IP. Content Filter بيمنع المحتوى الخطير. Reverse Proxy بيحمي السيرفرات</div></div>
+      </div>
+    </div>
+
+    <div class="content-block reveal">
+      <div class="block-header" onclick="toggleBlock(this)">
+        <div class="block-icon green">🔗</div>
+        <div class="block-title">Parallel Processing في Index vs شبكة 5G</div>
+        <div class="block-toggle">▼</div>
+      </div>
+      <div class="block-body">
+        <div class="exam-item concept"><div class="exam-item-label">Index Server</div><div class="exam-item-text">بيوزع الـ Query على Index Servers كتير بالتوازي — زي الـ Load Balancing</div></div>
+        <div class="exam-item concept"><div class="exam-item-label">5G Network Slicing</div><div class="exam-item-text">5G بيقسم الشبكة لـ Slices مختلفة لـ Use Cases مختلفة — زي التوزيع المتوازي</div></div>
+        <div class="exam-item example"><div class="exam-item-label">الفكرة المشتركة</div><div class="exam-item-text">الاثنين بيستخدموا التوزيع والتوازي لتحسين الأداء وتقليل الـ Bottleneck</div></div>
+      </div>
+    </div>
+
+    <div class="content-block reveal">
+      <div class="block-header" onclick="toggleBlock(this)">
+        <div class="block-icon purple">🔗</div>
+        <div class="block-title">فكرة الـ Intermediary مشتركة</div>
+        <div class="block-toggle">▼</div>
+      </div>
+      <div class="block-body">
+        <div class="exam-item concept"><div class="exam-item-label">Proxy</div><div class="exam-item-text">وسيط بين العميل والسيرفر</div></div>
+        <div class="exam-item concept"><div class="exam-item-label">Index Aggregator</div><div class="exam-item-text">وسيط بين الـ User Query والـ Index Servers</div></div>
+        <div class="exam-item concept"><div class="exam-item-label">Base Station Controller (3G/4G)</div><div class="exam-item-text">وسيط بين المحطات القاعدية والشبكة الأكبر</div></div>
+        <div class="exam-item tip"><div class="exam-item-label">⭐ الفكرة الكبيرة</div><div class="exam-item-text">الوسيط (Intermediary) هو العنصر المشترك في الفصول الثلاثة — بيحسن الأداء والأمان والتوزيع!</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key Differences -->
+  <div class="content-block reveal" style="margin-top:4px">
+    <div class="block-header" onclick="toggleBlock(this)">
+      <div class="block-icon amber">⚖️</div>
+      <div class="block-title">جدول المقارنة الشاملة — للمراجعة السريعة</div>
+      <div class="block-toggle">▼</div>
+    </div>
+    <div class="block-body">
+      <table class="compare-table">
+        <tr><th>الجانب</th><th>📡 Wireless (Ch4)</th><th>🔍 Index (Ch5)</th><th>🛡️ Proxy (Ch6)</th></tr>
+        <tr><td>الهدف</td><td>نقل البيانات لاسلكياً</td><td>إيجاد المحتوى بسرعة</td><td>وساطة وتحكم في الطلبات</td></tr>
+        <tr><td>المشكلة الرئيسية</td><td>Interference, Security, Distance</td><td>Slow Server Problem</td><td>Privacy, Bandwidth</td></tr>
+        <tr><td>الحل</td><td>تشفير، MIMO، Network Slicing</td><td>Parallel Search, Caching</td><td>Caching, Filtering, Anonymity</td></tr>
+        <tr><td>التطور</td><td>1G → 5G</td><td>Content → Full-Text</td><td>Caching → Multi-purpose</td></tr>
+        <tr><td>الـ Bottleneck</td><td>Spectrum Congestion</td><td>Slowest Index Server</td><td>Backend Server Load</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section id="quiz" class="section">
+  <div class="section-header">
+    <div class="section-title">⚡ أسئلة على طريقة الامتحان</div>
+    <div class="section-desc">أسئلة من كل الفصول — اضغط على الإجابة وشوف الشرح</div>
+  </div>
+
+  <div class="quiz-container">
+    <div class="quiz-score-bar">
+      <div class="score-item"><div class="score-num correct" id="scoreCorrect">0</div><div class="score-label">✅ صح</div></div>
+      <div class="score-item"><div class="score-num wrong" id="scoreWrong">0</div><div class="score-label">❌ غلط</div></div>
+      <div class="score-item"><div class="score-num total" id="scoreTotal">20</div><div class="score-label">📝 الكل</div></div>
+    </div>
+
+    <div id="quizQuestions"></div>
+
+    <div class="quiz-controls">
+      <button class="btn btn-primary" onclick="resetQuiz()">🔄 إعادة من الأول</button>
+      <button class="btn btn-secondary" onclick="showAllAnswers()">👁️ اظهر كل الإجابات</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHECKLIST ===== -->
+<section id="checklist" class="section">
+  <div class="section-header">
+    <div class="section-title">✅ قائمة مراجعة الامتحان</div>
+    <div class="section-desc">شيك على كل حاجة فاهمها — اضغط عليها لما تخلص منها</div>
+  </div>
+
+  <div class="summary-cards">
+    <div class="sum-card" style="--sum-color: var(--accent4)">
+      <h3>📡 الفصل 4 — Wireless</h3>
+      <ul>
+        <li>فاهم الفرق بين Ground Wave / Sky Wave / LOS</li>
+        <li>عارف Bluetooth: 2.4GHz, 10-100m, 3Mbps</li>
+        <li>عارف GEO vs LEO (الارتفاع + المميزات)</li>
+        <li>محفوظ خصائص 1G→5G</li>
+        <li>عارف أنواع الهوائيات الأربعة</li>
+        <li>فاهم تحديات الإرسال اللاسلكي</li>
+      </ul>
+    </div>
+    <div class="sum-card" style="--sum-color: var(--accent1)">
+      <h3>🔍 الفصل 5 — Index</h3>
+      <ul>
+        <li>فاهم الـ Parallel Search Pipeline</li>
+        <li>عارف الـ Slow Server Problem وحلها</li>
+        <li>عارف الفرق: Content vs Full-Text Indexing</li>
+        <li>محفوظ Boolean Operators (AND, OR, NOT, NEAR)</li>
+        <li>فاهم قاعدة الأولوية: AND قبل OR</li>
+        <li>عارف Wildcard (*) vs Stemming (**)</li>
+        <li>عارف Relational Operators بالـ @</li>
+        <li>عارف Free Text بالـ $contents</li>
+      </ul>
+    </div>
+    <div class="sum-card" style="--sum-color: var(--accent3)">
+      <h3>🛡️ الفصل 6 — Proxy</h3>
+      <ul>
+        <li>فاهم الفرق: Forward vs Reverse Proxy</li>
+        <li>عارف مميزات Reverse Proxy السبعة</li>
+        <li>فاهم Caching Proxy وليه مهم</li>
+        <li>عارف طرق Content Filtering الأربعة</li>
+        <li>فاهم Anonymous Proxy وازاي بيحمي</li>
+        <li>عارف Translation Proxy وأنواعه</li>
+        <li>فاهم إجابة: هل الـ Proxy يحل محل Web Server؟</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="content-block reveal">
+    <div class="block-header" onclick="toggleBlock(this)">
+      <div class="block-icon amber">✅</div>
+      <div class="block-title">قائمة التشيك التفاعلية — شيك على اللي خلصته</div>
+      <div class="block-toggle">▼</div>
+    </div>
+    <div class="block-body">
+      <div class="checklist" id="checklistItems">
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">ذاكرت أنواع الإرسال اللاسلكي (Ground Wave, Sky Wave, LOS)</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">حفظت مقارنة GEO vs LEO بالأرقام</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">راجعت جدول أجيال الشبكات 1G → 5G</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">فهمت الـ Parallel Search Pipeline في Index Server</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">حفظت Boolean Operators ورموزها</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">فهمت قاعدة الأولوية: AND قبل OR</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">عرفت الفرق بين Wildcard * وStemming **</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">فهمت الفرق بين Forward وReverse Proxy</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">حفظت استخدامات Reverse Proxy (SSL, Load Balancing, Caching...)</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">فهمت طرق الفلترة في Content Filtering Proxy</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">راجعت أسئلة الكويز وعرفت الغلط</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">فهمت الربط بين الفصول الثلاثة</div></div>
+      </div>
+      <div style="margin-top:16px; padding:14px; background:var(--card2); border-radius:12px; text-align:center">
+        <span id="checkProgress" style="font-size:1rem; font-weight:700; color:var(--accent3)">0/12 خلصت</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ===== QUIZ DATA =====
+const questions = [
+  {
+    ch:'ch4', chapter:'Ch4: Wireless',
+    q: 'أي نوع من أنواع الإرسال اللاسلكي يعتمد على انعكاس الموجات على طبقة الـ Ionosphere؟',
+    opts:['Ground Wave Propagation','Sky Wave Propagation','Line of Sight (LOS)','Satellite Communication'],
+    ans:1, exp:'Sky Wave بتستخدم الـ Ionosphere كمرآة، اللي بتسمح بالتواصل على مسافات بعد الأفق. AM Radio مثال عليها.'
+  },
+  {
+    ch:'ch4', chapter:'Ch4: Wireless',
+    q: 'ما هو ارتفاع الـ GEO Satellite عن سطح الأرض؟',
+    opts:['500 ميل','22,300 ميل','1,000 كيلومتر','36 ميل'],
+    ans:1, exp:'الـ GEO (Geostationary) بتدور على ارتفاع 22,300 ميل (36,000 كم). تحتاج 3 أقمار فقط لتغطية الأرض كلها.'
+  },
+  {
+    ch:'ch4', chapter:'Ch4: Wireless',
+    q: 'أي جيل من أجيال الشبكات الخلوية أول ما أضاف SMS وتشفير البيانات؟',
+    opts:['1G','2G','3G','4G'],
+    ans:1, exp:'2G كان أول جيل رقمي وجاب معه SMS، تشفير أفضل، وجودة صوت أحسن. 1G كان Analog.'
+  },
+  {
+    ch:'ch4', chapter:'Ch4: Wireless',
+    q: 'ما هي ترددات Bluetooth؟',
+    opts:['5 GHz','2.4 GHz ISM','6 GHz','900 MHz'],
+    ans:1, exp:'Bluetooth بيشتغل على 2.4 GHz ISM band، وده هو نفس التردد اللي بيستخدمه الـ Wi-Fi القديم، اللي بيسبب أحياناً تداخل.'
+  },
+  {
+    ch:'ch4', chapter:'Ch4: Wireless',
+    q: 'أي نوع هوائي يُستخدم في الـ Satellite Communication؟',
+    opts:['Dipole','Yagi','Parabolic','Patch'],
+    ans:2, exp:'Parabolic Antenna (الطبق) يُستخدم في الأقمار الصناعية لأنه Directional وعنده High Gain لتركيز الإشارة.'
+  },
+  {
+    ch:'ch5', chapter:'Ch5: Index',
+    q: 'في Parallel Search Pipeline، ما هي المشكلة الرئيسية؟',
+    opts:['الـ Query بيتبعت غلط','سيرفر واحد بطيء بيبطئ الكل','الـ Aggregator مش قادر يجمع النتائج','كل سيرفر بيرجع نتائج مختلفة'],
+    ans:1, exp:'الـ Aggregator لازم ينتظر كل Index Servers قبل ما يكمل. سيرفر واحد بطيء = الكل بيتأخر. الحل: Terminate القديم لكن بجودة أقل.'
+  },
+  {
+    ch:'ch5', chapter:'Ch5: Index',
+    q: 'ما الفرق الرئيسي بين Content Indexing وFull-Text Indexing؟',
+    opts:['Content أبطأ وFull-Text أسرع','Content بيفهرس خصائص محددة وFull-Text بيفهرس كل كلمة','Content للصور وFull-Text للنصوص','مفيش فرق بينهم'],
+    ans:1, exp:'Content Indexing بيفهرس خصائص وحقول محددة (زي الاسم، المؤلف) — أسرع. Full-Text بيفهرس كل كلمة في الوثيقة — أشمل لكن أبطأ.'
+  },
+  {
+    ch:'ch5', chapter:'Ch5: Index',
+    q: 'في Boolean Operators، ما هو ترتيب الأولوية الصحيح؟',
+    opts:['OR قبل AND','AND قبل OR','NOT قبل AND','كلهم بنفس الأولوية'],
+    ans:1, exp:'AND له أولوية أعلى من OR. يعني: x AND y OR z = (x AND y) OR z. عشان تغير الترتيب استخدم الأقواس.'
+  },
+  {
+    ch:'ch5', chapter:'Ch5: Index',
+    q: 'ما الفرق بين Wildcard (*) وWord Stemming (**)؟',
+    opts:['مفيش فرق','* بيبحث عن كلمات بنفس البادئة، ** بيبحث عن أشكال نحوية مختلفة للكلمة','* للأرقام، ** للحروف','* بيبحث في اسم الملف فقط، ** في المحتوى'],
+    ans:1, exp:'* (Wildcard): govern* → govern, government, governor. ** (Stemming): fly** → flying, flown, flew — كل الأشكال النحوية.'
+  },
+  {
+    ch:'ch5', chapter:'Ch5: Index',
+    q: 'كيف تبدأ الـ Free Text Query في Index Server؟',
+    opts:['بـ @contents','بـ $contents','بـ #contents','بـ %contents'],
+    ans:1, exp:'Free Text Queries لازم تبدأ بـ $contents. مثال: $contents How do I configure an Ethernet card?'
+  },
+  {
+    ch:'ch5', chapter:'Ch5: Index',
+    q: 'الـ NEAR operator بيختلف عن AND في إيه؟',
+    opts:['NEAR بيرجع نتيجة لو كلمة واحدة بس موجودة','NEAR بيرتب النتائج حسب قرب الكلمتين من بعض','NEAR بيبحث في كل الوثائق فقط','NEAR أسرع من AND'],
+    ans:1, exp:'زي AND في إنه بيتطلب وجود الكلمتين في نفس الوثيقة، لكن الفرق: الـ Ranking بيعتمد على مدى قرب الكلمتين من بعض.'
+  },
+  {
+    ch:'ch6', chapter:'Ch6: Proxy',
+    q: 'ما الفرق الأساسي بين Forward Proxy وReverse Proxy؟',
+    opts:['Forward للمحمول، Reverse للكمبيوتر','Forward بيخدم العملاء الداخليين للوصول للإنترنت، Reverse بيحمي السيرفرات الداخلية من العملاء الخارجيين','Forward أسرع من Reverse','Reverse أمن أكثر بس أبطأ'],
+    ans:1, exp:'Forward: داخل الشبكة، بيخرج للإنترنت. Reverse: قدام السيرفرات، بيبدو كسيرفر عادي للعملاء الخارجيين.'
+  },
+  {
+    ch:'ch6', chapter:'Ch6: Proxy',
+    q: 'أول نوع Proxy اتعمل في التاريخ كان؟',
+    opts:['Forward Proxy','Reverse Proxy','Caching Proxy','Anonymous Proxy'],
+    ans:2, exp:'Caching Proxies كانت أول نوع Proxy اتعمل على الإطلاق، وبتظل من أهم الأنواع في ISPs والشبكات المؤسسية.'
+  },
+  {
+    ch:'ch6', chapter:'Ch6: Proxy',
+    q: 'أي مما يلي ليس من وظائف Reverse Proxy؟',
+    opts:['SSL Acceleration','Load Balancing','Anonymous Browsing','Static Content Caching'],
+    ans:2, exp:'Anonymous Browsing هي وظيفة الـ Open/Anonymous Proxy (Forward). Reverse Proxy بيعمل: SSL Acceleration, Load Balancing, Caching, Compression, Security.'
+  },
+  {
+    ch:'ch6', chapter:'Ch6: Proxy',
+    q: 'ما هو بروتوكول ICAP؟',
+    opts:['بروتوكول تشفير','بروتوكول امتداد الكاش لدعم Plug-in extensions','بروتوكول نقل الملفات','بروتوكول الأقمار الصناعية'],
+    ans:1, exp:'ICAP (Internet Content Adaptation Protocol) هو بروتوكول بيسمح بإضافة Plug-in extensions لـ Open Caching Architectures، بيُستخدم في Content Filtering.'
+  },
+  {
+    ch:'ch6', chapter:'Ch6: Proxy',
+    q: 'الـ Spoon Feeding في Reverse Proxy معناها؟',
+    opts:['تحديث المحتوى كل ساعة','كاش المحتوى وإرساله تدريجياً للكلاينت البطيئين لتحرير السيرفر سريعاً','إرسال محتوى مترجم','منع الكلاينت من الوصول المباشر للسيرفر'],
+    ans:1, exp:'Spoon Feeding: الـ Proxy بيكاش المحتوى من السيرفر فوراً، وبيبعته تدريجياً للكلاينت البطيء — السيرفر بيتحرر بسرعة من غير ما ينتظر.'
+  },
+  {
+    ch:'ch4', chapter:'Ch4: Wireless',
+    q: '5G بيستخدم تقنية جديدة للهوائيات اسمها؟',
+    opts:['MIMO الأساسي','Massive MIMO','Patch Antenna فقط','Yagi Array'],
+    ans:1, exp:'5G بيستخدم Massive MIMO (Multiple-Input Multiple-Output) اللي بيستخدم عشرات الهوائيات في نفس الوقت لتحسين السعة والجودة.'
+  },
+  {
+    ch:'ch5', chapter:'Ch5: Index',
+    q: 'Query بتقول: @DocWordCount >= 2000. ماذا تعني؟',
+    opts:['وثائق أقل من 2000 كلمة','وثائق أكبر من أو يساوي 2000 كلمة','وثائق بحجم 2000 بايت','وثائق تحتوي 2000 مرة على كلمة محددة'],
+    ans:1, exp:'@ قبل Property Name يعني Relational Query. >= يعني أكبر من أو يساوي. فالـ Query دي بترجع كل الوثائق اللي فيها 2000 كلمة أو أكثر.'
+  },
+  {
+    ch:'ch6', chapter:'Ch6: Proxy',
+    q: 'هل Proxy Server يمكنه استبدال Web Server بالكامل؟',
+    opts:['نعم تماماً','لا تماماً','نعم ولا — بيغطي كتير من وظائفه لكن مش كلها','فقط في بيئات الـ Cloud'],
+    ans:2, exp:'الإجابة: نعم ولا! بيغطي وظائف كتير لكن: لا يخدم Static Content مباشرة (بس من الكاش)، ومش DMZ-Ready بدون تأمين إضافي.'
+  },
+  {
+    ch:'ch4', chapter:'Ch4: Wireless',
+    q: 'LEO Satellites تتميز بـ؟',
+    opts:['تحتاج 3 أقمار فقط للتغطية الكاملة','Latency منخفض وبتدور على ارتفاع أقل من 500 ميل','لا تتأثر بالطقس','ترددات أعلى من GEO'],
+    ans:1, exp:'LEO بتدور على أقل من 500 ميل من الأرض، وده بيقلل الـ Latency بشكل كبير مقارنة بـ GEO. لكن تحتاج constellation كاملة من الأقمار للتغطية.'
+  }
+];
+
+// ===== STATE =====
+let scores = { correct: 0, wrong: 0 };
+let answered = {};
+
+// ===== INIT =====
+function initQuiz() {
+  const container = document.getElementById('quizQuestions');
+  container.innerHTML = '';
+  scores = { correct: 0, wrong: 0 };
+  answered = {};
+  updateScores();
+
+  questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'q-card reveal';
+    div.id = `q-${i}`;
+    div.innerHTML = `
+      <div class="q-meta">
+        <span class="q-chapter ${q.ch}">${q.chapter}</span>
+        <span class="q-num">سؤال ${i+1} من ${questions.length}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-options">
+        ${q.opts.map((o,j) => `
+          <div class="q-option" onclick="answer(${i},${j})" id="opt-${i}-${j}">
+            <div class="opt-letter">${['أ','ب','ج','د'][j]}</div>
+            <span>${o}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="q-explanation" id="exp-${i}">
+        <strong>💡 الشرح:</strong> ${q.exp}
+      </div>
+    `;
+    container.appendChild(div);
+  });
+
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  }, 100);
+}
+
+function answer(qIdx, optIdx) {
+  if (answered[qIdx] !== undefined) return;
+  answered[qIdx] = optIdx;
+
+  const correct = questions[qIdx].ans;
+  const opts = document.querySelectorAll(`#q-${qIdx} .q-option`);
+
+  opts.forEach(o => o.classList.add('disabled'));
+  opts[correct].classList.add('correct');
+
+  if (optIdx === correct) {
+    scores.correct++;
+  } else {
+    opts[optIdx].classList.add('wrong');
+    scores.wrong++;
+  }
+
+  document.getElementById(`exp-${qIdx}`).classList.add('show');
+  updateScores();
+  updateProgress();
+}
+
+function updateScores() {
+  document.getElementById('scoreCorrect').textContent = scores.correct;
+  document.getElementById('scoreWrong').textContent = scores.wrong;
+}
+
+function updateProgress() {
+  const total = Object.keys(answered).length + document.querySelectorAll('.check-item.done').length;
+  const max = questions.length + document.querySelectorAll('.check-item').length;
+  const pct = Math.round((total / max) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `التقدم: ${pct}%`;
+}
+
+function resetQuiz() {
+  initQuiz();
+}
+
+function showAllAnswers() {
+  questions.forEach((q, i) => {
+    if (answered[i] === undefined) {
+      answer(i, q.ans);
+    }
+  });
+}
+
+// ===== TABS =====
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  event.target.closest('.tab-btn').classList.add('active');
+  
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  }, 100);
+}
+
+// ===== TOGGLE BLOCKS =====
+function toggleBlock(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.block-toggle');
+  body.classList.toggle('open');
+  toggle.classList.toggle('open');
+}
+
+// ===== CHECKLIST =====
+function toggleCheck(item) {
+  item.classList.toggle('done');
+  const done = document.querySelectorAll('.check-item.done').length;
+  const total = document.querySelectorAll('.check-item').length;
+  document.getElementById('checkProgress').textContent = `${done}/${total} خلصت`;
+  updateProgress();
+}
+
+// ===== SCROLL REVEAL =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===== INIT =====
+initQuiz();
+setTimeout(() => {
+  document.querySelectorAll('#home .reveal').forEach(el => el.classList.add('visible'));
+}, 200);
+</script>
+</body>
+</html>
